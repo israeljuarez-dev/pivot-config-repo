@@ -25,3 +25,61 @@ app:
 logging:
   level:
     com.proyecto_final.ms_transaction: ${APP_LOG_LEVEL:DEBUG}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      ms-account:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        ignoreExceptions:
+          - com.proyecto_final.ms_transaction.domain.exception.AccountNotFoundException
+      ms-credit:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        ignoreExceptions:
+          - com.proyecto_final.ms_transaction.domain.exception.CreditNotFoundException
+  timelimiter:
+    instances:
+      ms-account:
+        timeoutDuration: 2s
+        cancelRunningFuture: true
+      ms-credit:
+        timeoutDuration: 2s
+        cancelRunningFuture: true
+  ratelimiter:
+    instances:
+      ms-account:
+        limitForPeriod: 3
+        limitRefreshPeriod: 10s
+        timeoutDuration: 0s
+      ms-credit:
+        limitForPeriod: 3
+        limitRefreshPeriod: 10s
+        timeoutDuration: 0s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,circuitbreakers,ratelimiters
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+    ratelimiters:
+      enabled: true
