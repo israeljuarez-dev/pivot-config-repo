@@ -7,6 +7,15 @@ spring:
   mongodb:
     uri: ${MONGODB_URI:mongodb://localhost:27017}
     database: transaction_db
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+transaction:
+  kafka:
+    movement-topic: ${MOVEMENT_EVENTS_TOPIC:movement-events}
 
 eureka:
   client:
