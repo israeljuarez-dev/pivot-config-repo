@@ -7,6 +7,10 @@ spring:
       server:
         webflux:
           routes:
+            - id: ms-auth
+              uri: lb://ms-auth
+              predicates:
+                - Path=/api/v1/auth/**
             - id: ms-customer
               uri: lb://ms-customer
               predicates:
@@ -23,11 +27,33 @@ spring:
               uri: lb://ms-transaction
               predicates:
                 - Path=/api/v1/transactions/**
+            - id: ms-catalog
+              uri: lb://ms-catalog
+              predicates:
+                - Path=/api/v1/customer-profiles/**,/api/v1/account-type-parameters/**
+            - id: ms-card
+              uri: lb://ms-card
+              predicates:
+                - Path=/api/v1/cards/**
+            - id: ms-yanki
+              uri: lb://ms-yanki
+              predicates:
+                - Path=/api/v1/wallets/**
+            - id: ms-report
+              uri: lb://ms-report
+              predicates:
+                - Path=/api/v1/reports/**
 
 eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+
+auth:
+  jwt:
+    secret: ${JWT_SECRET:}
+    public-paths:
+      - /api/v1/auth/**
 
 logging:
   level:
