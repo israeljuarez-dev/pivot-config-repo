@@ -1,0 +1,14 @@
+server:
+  port: 8088
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/card_db}
+
+account-service:
+  base-url: ${ACCOUNT_SERVICE_BASE_URL:lb://ms-account}
+
+logging:
+  level:
+    com.proyecto.mscard: INFO
