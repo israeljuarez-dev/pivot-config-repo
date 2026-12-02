@@ -16,6 +16,10 @@ eureka:
 clients:
   customer:
     base-url: http://ms-customer/api/v1
+  catalog:
+    base-url: http://ms-catalog/api/v1
+  credit:
+    base-url: http://ms-credit/api/v1
 
 logging:
   level:
