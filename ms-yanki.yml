@@ -1,0 +1,15 @@
+server:
+  port: 8089
+
+spring:
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017}
+    database: yanki_db
+
+card-service:
+  base-url: ${CARD_SERVICE_BASE_URL:lb://ms-card}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
