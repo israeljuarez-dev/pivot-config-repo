@@ -17,7 +17,7 @@ eureka:
 
 auth:
   jwt:
-    secret: ${JWT_SECRET:}
+    secret: ${JWT_SECRET:N5FXeax77ov0RVv7TL5M1NX0+YtNQyVUBIMiQmNEOWs=}
     expiration: ${JWT_EXPIRATION:PT1H}
 
 logging:
