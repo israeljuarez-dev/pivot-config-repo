@@ -2,9 +2,9 @@ server:
   port: 8089
 
 spring:
-  mongodb:
-    uri: ${MONGODB_URI:mongodb://localhost:27017}
-    database: yanki_db
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/yanki_db}
 
 card-service:
   base-url: ${CARD_SERVICE_BASE_URL:lb://ms-card}
